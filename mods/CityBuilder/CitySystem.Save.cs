@@ -9,7 +9,7 @@ namespace Meitou.CityBuilder;
 /// </summary>
 internal sealed partial class CitySystem : IModSaveData
 {
-    const int Version = 3;
+    const int Version = 4;
 
     public void Write(Stream stream)
     {
@@ -35,6 +35,13 @@ internal sealed partial class CitySystem : IModSaveData
             w.Write(p.PendingGuards);
             w.Write(p.GuestDay);
             w.Write(p.Restore);
+            w.Write(p.Location.HasValue);
+            if (p.Location is { } at)
+            {
+                w.Write(at.X);
+                w.Write(at.Y);
+                w.Write(at.Z);
+            }
         }
 
         WriteTidy(w);
@@ -72,6 +79,7 @@ internal sealed partial class CitySystem : IModSaveData
         p.Furnished = r.ReadBoolean();
         if (version >= 2) ReadV2(r, p);
         if (version >= 3) p.Restore = r.ReadBoolean();
+        if (version >= 4 && r.ReadBoolean()) p.Location = new(r.ReadSingle(), r.ReadSingle(), r.ReadSingle());
         return p;
     }
 

@@ -31,8 +31,18 @@ internal sealed partial class CitySystem
             if (_catalog.Find(place.Record) is not { } building || world.Buildings.Find(place.Site) is not { } site) continue;
 
             if (building.Kind == CityKind.Tavern) OpenTavern(world, place, site);
-            else MakeOffer(world, place, building);
+            else if (!AlreadyOccupied(world, place, building)) MakeOffer(world, place, building);
         }
+    }
+
+    // A delayed resident restore can happen after Ready. Recheck before both offer and payment.
+    bool AlreadyOccupied(World world, CityPlace place, CityBuilding building)
+    {
+        if (building.Kind != CityKind.Residence || Living(world, Tagged(world, place.Site, "home")) == 0) return false;
+        place.State = PlaceState.Open;
+        place.Restore = false;
+        place.LastPaidDay = Day(world.GameHours);
+        return true;
     }
 
     void MakeOffer(World world, CityPlace place, CityBuilding building)
@@ -57,6 +67,7 @@ internal sealed partial class CitySystem
         if (!_places.TryGetValue(siteId, out var place) || place.State != PlaceState.Offer) return;
         if (_catalog.Find(place.Record) is not { } building || world.Buildings.Find(siteId) is not { } site) return;
 
+        if (AlreadyOccupied(world, place, building)) return;
         string template = building.Kind == CityKind.Residence ? place.Template : CityCatalog.Shop(building.People, place.Shop);
         string role = building.Kind == CityKind.Residence ? "home" : "shop";
         var squad = MakeSquad(world, site, role, template, building.Kind == CityKind.TradeHouse);

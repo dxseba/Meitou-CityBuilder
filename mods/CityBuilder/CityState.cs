@@ -23,6 +23,7 @@ internal sealed class CityPlace
     public required string Site;
     public required string Record;
     public PlaceState State;
+    public System.Numerics.Vector3? Location;
 
     /// <summary>Game hours at which the buyers (or the innkeeper) come.</summary>
     public double ArriveAt;
@@ -78,6 +79,8 @@ internal sealed class CityPlace
         h.Add(PendingGuards);
         h.Add(GuestDay);
         h.Add(Restore);
+        h.Add(Location.HasValue);
+        if (Location is { } location) h.Add(location);
     }
 }
 

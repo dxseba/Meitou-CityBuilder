@@ -58,6 +58,8 @@ internal sealed partial class CitySystem : ITickSystem, IStateHashed, IWorldRead
         {
             ImportOriginal(world);
             RecoverImportedSites(world);
+            foreach (var place in _places.Values)
+                place.Location = world.Buildings.Find(place.Site)?.Position;
         }
 
         Publish(world);
@@ -111,7 +113,7 @@ internal sealed partial class CitySystem : ITickSystem, IStateHashed, IWorldRead
             if (site.Parent is not null || !site.Complete || site.Destroyed || site.Owner != world.Player.Faction) continue;
             if (_places.ContainsKey(site.Id) || _catalog.Find(site.Record) is not { } building) continue;
 
-            var place = new CityPlace { Site = site.Id, Record = site.Record };
+            var place = new CityPlace { Site = site.Id, Record = site.Record, Location = site.Position };
             _places[site.Id] = place;
             Start(world, place, building);
         }
@@ -124,11 +126,45 @@ internal sealed partial class CitySystem : ITickSystem, IStateHashed, IWorldRead
         }
     }
 
+    // A previous site ID may be gone. A surviving furniture parent or the saved location
+    // must identify exactly one matching home. Never infer ownership from the house type alone.
+    void RemapHomes(World world, Dictionary<string, CityPlace> sales)
+    {
+        if (sales.Count == 0) return;
+        var homes = world.Buildings.All.Where(b => b.Parent is null && b.Complete && !b.Destroyed &&
+            b.Owner == world.Player.Faction && _catalog.Find(b.Record)?.Kind == CityKind.Residence).ToDictionary(b => b.Id);
+        var matches = new List<(CityPlace Sale, BuildSite Home)>();
+        foreach (var sale in sales.Values)
+        {
+            if (_catalog.Find(sale.Record)?.Kind != CityKind.Residence || homes.ContainsKey(sale.Site)) continue;
+            var parents = sale.Pieces.Select(id => world.Buildings.Find(id))
+                .Where(b => b is { Destroyed: false, Parent: not null }).Select(b => b!.Parent!).ToHashSet(StringComparer.Ordinal);
+            var candidates = homes.Values.Where(b => b.Record == sale.Record && !sales.ContainsKey(b.Id) &&
+                (parents.Count == 0 || parents.SetEquals([b.Id])) &&
+                (sale.Location is { } at ? System.Numerics.Vector3.DistanceSquared(at, b.Position) <= 1 : parents.Count == 1))
+                .Take(2).ToArray();
+            if (candidates.Length == 1) matches.Add((sale, candidates[0]));
+        }
+
+        foreach (var group in matches.GroupBy(m => m.Home.Id).Where(g => g.Count() == 1))
+        {
+            var (sale, home) = group.Single();
+            var residents = Tagged(world, sale.Site, "home");
+            sales.Remove(sale.Site);
+            sale.Site = home.Id;
+            sales.Add(home.Id, sale);
+            if (residents is null || residents.Faction != home.Owner || Tagged(world, home.Id, "home") != null) continue;
+            residents.ModTags[_modId] = home.Id + "|home";
+            _enqueue(new Meitou.Simulation.Ai.SetSquadHome(residents.Id, home.Id) { Tick = world.Tick + 1 });
+        }
+    }
+
     // Import can retain construction and squad tags without the CityPlace table.
     // Never lay a new (possibly different) shop layout over an occupied interior.
     void RecoverImportedSites(World world)
     {
         var sales = ImportedSales(world);
+        RemapHomes(world, sales);
         var occupied = world.Buildings.All.Where(b => !b.Destroyed && b.Parent is not null)
             .Select(b => b.Parent!).ToHashSet(StringComparer.Ordinal);
         foreach (var site in world.Buildings.All)
@@ -159,7 +195,7 @@ internal sealed partial class CitySystem : ITickSystem, IStateHashed, IWorldRead
                 continue;
             }
             if (!occupied.Contains(site.Id) && residents is null) continue;
-            var place = saved ?? new CityPlace { Site = site.Id, Record = site.Record };
+            var place = saved ?? new CityPlace { Site = site.Id, Record = site.Record, Location = site.Position };
             if (!known)
             {
                 _places.Add(site.Id, place);

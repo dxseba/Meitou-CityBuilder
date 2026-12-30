@@ -1,3 +1,8 @@
+City Builder 1.0.4 - MeitouClient 0.59.2
+- Recover sold residences after site ID changes using surviving furniture links or a unique saved location. New saves record locations (City data v4).
+- Recheck residents before making offers and paying for houses. Unsold homes remain eligible.
+- Older saves without a matching site, furniture links or resident evidence may require a pre-import save.
+
 City Builder 1.0.3 - MeitouClient 0.59.2
 - Keep sold homes and shops open on import when their original sale record survives, even if the resident tag is missing.
 - Reconnect untagged City squads by assigned home. Furniture alone does not count as a sale.
