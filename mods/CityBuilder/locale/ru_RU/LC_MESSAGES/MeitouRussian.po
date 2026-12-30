@@ -1,0 +1,427 @@
+msgid ""
+msgstr ""
+"Language: ru_RU\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+
+msgid "City"
+msgstr "Город"
+
+msgid "Settlement management"
+msgstr "Управление поселениями"
+
+msgid "Settlement window"
+msgstr "Окно поселения"
+
+msgid "Trade House"
+msgstr "Торговый дом"
+
+msgid "Guard Post"
+msgstr "Охранный пост"
+
+msgid "Small Shack"
+msgstr "Маленькая шляпа"
+
+msgid "Storm House"
+msgstr "Штормовой дом"
+
+msgid "A home for independent settlers. Some time after it is built, 1-3 people move in and offer to buy it. Residents do not "
+msgstr "Дом для независимых поселенцев. Через некоторое время после его постройки въезжают 1-3 человека и предлагают его купить. Жители не могут "
+
+msgid "obey you: they live their own lives in your settlement."
+msgstr "Повинуйтесь им: они живут своей жизнью в вашем поселении."
+
+msgid "A trade house. After it is built, a trader (weapons, armour, prosthetics, food and more) moves in and offers to buy the "
+msgstr "Торговый дом. После того, как он построен, трейдер (оружие, доспехи, протезы, еда и многое другое) переезжает и предлагает купить его. "
+
+msgid "building, then trades with you like in any town."
+msgstr "Постройка, а затем торговля с вами, как в любом городе."
+
+msgid "They man the turrets, guard the gates, patrol the settlement and stand by its houses, never harm your people and never leave its walls."
+msgstr "Они управляют башнями, охраняют ворота, патрулируют поселение и стоят у его домов, никогда не причиняют вреда вашему народу и никогда не покидают его стен."
+
+msgid "and 30% of it is yours."
+msgstr "30% из них – ваши."
+
+msgid " Only the Hive lives and works here: worker drones at home, princes behind the counter, soldier drones on guard."
+msgstr " Здесь живет и работает только Улей: рабочие дроны дома, князья за прилавком, солдатские дроны на страже."
+
+msgid " Only skeletons live and work here: residents, traders and guards are all robots."
+msgstr " Здесь живут и работают только скелеты: жители, торговцы и охранники — все роботы."
+
+msgid " Only people live and work here."
+msgstr " Здесь живут и работают только люди."
+
+msgid "Guard Post "
+msgstr "Охранный пост "
+
+msgid "Tavern "
+msgstr "Таверна "
+
+msgid " (Hive)"
+msgstr " (Улей)"
+
+msgid " (Skeletons)"
+msgstr " (Скелеты)"
+
+msgid " (Swamp)"
+msgstr " (Болото)"
+
+msgid "Residence price (small)"
+msgstr "Стоимость проживания (маленькая)"
+
+msgid "What settlers pay for a Small Shack or Storm House residence."
+msgstr "Какие поселенцы платят за резиденцию в Малой Шахте или Штормовом Доме?"
+
+msgid "Prices"
+msgstr "Цены"
+
+msgid "Residence price (large)"
+msgstr "Стоимость проживания (большой)"
+
+msgid "What settlers pay for any other residence."
+msgstr "Какие поселенцы платят за любое другое место жительства?"
+
+msgid "Trade house price (small)"
+msgstr "Цена торгового дома (маленькая)"
+
+msgid "What a trader pays for a Storm House trade house."
+msgstr "Что трейдер платит за торговый дом Storm House"
+
+msgid "Trade house price (large)"
+msgstr "Цена торгового дома (большой)"
+
+msgid "What a trader pays for any other trade house."
+msgstr "Что трейдер платит за любой другой торговый дом"
+
+msgid "Settlers come after (min hours)"
+msgstr "Поселенцы приезжают после (несколько часов)"
+
+msgid "Arrival"
+msgstr "прибытие"
+
+msgid "Settlers come after (max hours)"
+msgstr "Поселенцы приходят после (максимальные часы)"
+
+msgid "Trader comes after (min hours)"
+msgstr "Трейдер приходит после (в течение нескольких часов)"
+
+msgid "Trader comes after (max hours)"
+msgstr "Трейдер приходит после (максимальные часы)"
+
+msgid "Innkeeper comes after (min hours)"
+msgstr "Постоялец приезжает после (минимум часов)"
+
+msgid "Innkeeper comes after (max hours)"
+msgstr "Постоялец приходит после (максимальные часы)"
+
+msgid "Others come after a refusal (hours)"
+msgstr "Другие приходят после отказа (часы)"
+
+msgid "Scan radius"
+msgstr "Радиус сканирования"
+
+msgid "How near one of your people must be for hired guards to take up their post (game units)."
+msgstr "Как близко должен быть один из ваших людей, чтобы нанятые охранники заняли свой пост (игровые единицы)."
+
+msgid "Guard hiring cost"
+msgstr "Расходы на охрану"
+
+msgid "Price of hiring one guard. Posts I-IV hold 5, 10, 15 and 20 guards."
+msgstr "Цена найма одного охранника. Посты I-IV содержат 5, 10, 15 и 20 охранников."
+
+msgid "Guards"
+msgstr "Охрана"
+
+msgid "Bed price per night"
+msgstr "Стоимость кровати за ночь"
+
+msgid "What a tavern guest pays for a night."
+msgstr "Сколько платит гость таверны за ночь."
+
+msgid "Tavern"
+msgstr "Таверна"
+
+msgid "Your share of the night (%)"
+msgstr "Ваша доля ночи (%)"
+
+msgid "Shop tax per day (%)"
+msgstr "Налог на магазин в день (%)"
+
+msgid "Each morning every open shop pays this percent of what its trader paid for the building."
+msgstr "Каждое утро каждый открытый магазин платит этот процент от того, что его трейдер заплатил за здание."
+
+msgid "Shops"
+msgstr "Магазины"
+
+msgid "Residents work"
+msgstr "Работают жильцы"
+
+msgid "Residents work at your farms, mines, quarries and wells near their home in working hours."
+msgstr "Жители работают на ваших фермах, шахтах, карьерах и колодцах возле своего дома в рабочее время."
+
+msgid "Residents"
+msgstr "Резиденты"
+
+msgid "Work from (hour)"
+msgstr "Время работы (час)"
+
+msgid "Work to (hour)"
+msgstr "Время работы (час)"
+
+msgid "Tidy the settlement"
+msgstr "Очистить поселение"
+
+msgid "Idle people of your squads carry what lies on the ground in your settlement into its storages."
+msgstr "Бездельники ваших отрядов несут то, что лежит на земле в вашем поселении, в его хранилища."
+
+msgid "Tidy"
+msgstr "Опрятный"
+
+msgid "Haulers"
+msgstr "Авианосцы"
+
+msgid "How many people carry things at the same time."
+msgstr "Сколько людей носят вещи одновременно?"
+
+msgid "Reach"
+msgstr "Достичь"
+
+msgid "How far beyond the settlement's radius things still count as lying in it (game units, 10 = 1 m)."
+msgstr "Насколько далеко за радиусом населенного пункта все еще считаются лежащие в нем вещи (игровые единицы, 10 = 1 м)."
+
+msgid "Junk"
+msgstr "мусор"
+
+msgid "More junk to leave on the ground: item string ids, separated by commas."
+msgstr "Больше мусора оставлять на земле: элемент строки ids, разделенный запятыми."
+
+msgid "Bar 2"
+msgstr "Барбара 2"
+
+msgid "Bar Tech"
+msgstr "Техника бара"
+
+msgid "Rest Stop"
+msgstr "Остановитесь."
+
+msgid "General Shop"
+msgstr "Универсальная лавка"
+
+msgid "Gereral Shop"
+msgstr "Универсальная лавка"
+
+msgid "Mechanical Shop"
+msgstr "Механический магазин"
+
+msgid "Robotics Shop"
+msgstr "Магазин робототехники"
+
+msgid "Tech Shop"
+msgstr "Технологический магазин"
+
+msgid "Hive Trader"
+msgstr "Улей трейдера"
+
+msgid "Weapon Shop"
+msgstr "Оружейный магазин"
+
+msgid "Armor Shop"
+msgstr "Лавка брони"
+
+msgid "City: the original's save is not KENSHI_CITY|8: not imported"
+msgstr "City: The Original’s Save Is Not KENSHI_CITY | 8: Not Imported (недоступная ссылка)"
+
+msgid "City places came over from the original's save: "
+msgstr "Городские места появились из-за сохранения оригинала: "
+
+msgid "Welcome, "
+msgstr "Добро пожаловать. "
+
+msgid "Taverns"
+msgstr "Таверны"
+
+msgid "Guests last night: "
+msgstr "Гости прошлой ночью: "
+
+msgid ". Your share: "
+msgstr ". Ваша доля: "
+
+msgid "Shops' tax"
+msgstr "Налог на магазины"
+
+msgid "Shops: "
+msgstr "Магазины: "
+
+msgid ". Tax: "
+msgstr ". Налог: "
+
+msgid "Settlers want to buy the house"
+msgstr "Поселенцы хотят купить дом"
+
+msgid "A trader wants to buy the building"
+msgstr "Трейдер хочет купить здание"
+
+msgid "Offer: "
+msgstr "Предложение: "
+
+msgid "Could not pay."
+msgstr "Не смог заплатить."
+
+msgid "Deal made"
+msgstr "Сделка заключена"
+
+msgid "Received: "
+msgstr "Получено: "
+
+msgid "Refused"
+msgstr "отвергнутый"
+
+msgid "They left to look elsewhere. Others will come in a while."
+msgstr "Они ушли, чтобы посмотреть в другом месте. Другие придут через некоторое время."
+
+msgid "The tavern is open. Innkeeper: "
+msgstr "Таверна открыта. Хозяин гостиницы: "
+
+msgid "City: the shop changed its kind"
+msgstr "Город: магазин изменил свой вид"
+
+msgid "Trader: "
+msgstr "Трейдер: "
+
+msgid "The post is fully staffed."
+msgstr "Должность полностью укомплектована."
+
+msgid "Not enough money."
+msgstr "Недостаточно денег."
+
+msgid "Hired and paid guards on their way: "
+msgstr "Нанятые и оплачиваемые охранники на своем пути: "
+
+msgid ". They take up the post as soon as one of your people is near it."
+msgstr ". Они занимают пост, как только один из ваших людей находится рядом с ним."
+
+msgid "Hired guards took up their posts: "
+msgstr "Нанятые охранники заняли свои посты: "
+
+msgid "The post is already full, money back for the extra ones: "
+msgstr "Пост уже заполнен, деньги возвращаются за дополнительные: "
+
+msgid " cats"
+msgstr " катов"
+
+msgid "Building pulled down"
+msgstr "Здание снесло"
+
+msgid "Its people have left."
+msgstr "Его люди ушли."
+
+msgid "General Goods"
+msgstr "Общие товары"
+
+msgid "Armour Shop"
+msgstr "Магазин брони"
+
+msgid "Prosthetics Workshop"
+msgstr "Мастерская по протезированию"
+
+msgid "Food Shop"
+msgstr "Продовольственный магазин"
+
+msgid "Clothing Shop"
+msgstr "Магазин одежды"
+
+msgid "Tool Shop"
+msgstr "Магазин инструментов"
+
+msgid "Crossbow Shop"
+msgstr "Магазины Crossow"
+
+msgid "Sell — "
+msgstr "Продать - "
+
+msgid "Hire a guard — "
+msgstr "Наймите охранника — "
+
+msgid "Settlement"
+msgstr "Поселение"
+
+msgid "No settlement yet"
+msgstr "Никакого урегулирования пока"
+
+msgid "Build something from the CITY category:\na residence, a trade house, a guard post or a tavern."
+msgstr "Постройте что-нибудь из категории CITY:\nРезиденция, торговый дом, пост охраны или таверна."
+
+msgid "Waiting for settlers"
+msgstr "В ожидании поселенцев"
+
+msgid "They offer "
+msgstr "Они предлагают "
+
+msgid " for the house and want to live in it."
+msgstr " Для дома и хочется в нем жить."
+
+msgid "Sold, people live here"
+msgstr "Продано, люди живут здесь."
+
+msgid "Residents: "
+msgstr "Резиденты: "
+
+msgid "Waiting for a trader"
+msgstr "В ожидании трейдера"
+
+msgid "Future shop: "
+msgstr "Будущий магазин: "
+
+msgid "Offers "
+msgstr "Предложения "
+
+msgid " for the building to run a \""
+msgstr " Для того, чтобы здание работало \""
+
+msgid "Sold, the shop is open"
+msgstr "Продано, магазин открыт"
+
+msgid "Shop: "
+msgstr "Магазин: "
+
+msgid "Tax: "
+msgstr "Налог: "
+
+msgid " a day, received so far: "
+msgstr " Один день, полученный до сих пор: "
+
+msgid "Guards: "
+msgstr "Охрана: "
+
+msgid " on their way)"
+msgstr " В пути их"
+
+msgid "Hiring: "
+msgstr "Найм: "
+
+msgid " per guard"
+msgstr " на охрану"
+
+msgid "The tavern is open"
+msgstr "Таверна открыта"
+
+msgid "Innkeeper: "
+msgstr "Хозяин гостиницы: "
+
+msgid "Beds: "
+msgstr "Кровати: "
+
+msgid " · seats: "
+msgstr " · сидения: "
+
+msgid "Your share so far: "
+msgstr "Ваша доля до сих пор: "
+
+msgid "Waiting for an innkeeper"
+msgstr "В ожидании трактирщика"
+
+msgid "Refuse"
+msgstr "отказываться"
+
+msgid "Hire to full"
+msgstr "Нанять на полную"

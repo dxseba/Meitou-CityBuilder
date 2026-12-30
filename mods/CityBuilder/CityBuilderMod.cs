@@ -19,6 +19,7 @@ public sealed class CityBuilderMod : IMod
 
     public void Initialize(ModContext context)
     {
+        context.AddTranslations("MeitouRussian");
         string? original = OriginalFolder.Find(context);
         ReadIni(context, original);
         CityTexts.Add(context, original);
