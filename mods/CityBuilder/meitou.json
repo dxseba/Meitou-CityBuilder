@@ -1,6 +1,6 @@
 {
   "id": "dxseba.citybuilder",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "apiVersion": 2,
   "assemblies": ["CityBuilder.dll"],
   "entry": "Meitou.CityBuilder.CityBuilderMod",

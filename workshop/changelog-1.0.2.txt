@@ -1,0 +1,1 @@
+CityBuilder 1.0.2 - Reuse furnished CITY interiors and existing resident groups on save import. This prevents repeated furnishing and resident arrivals. Existing duplicates are left intact. Tested with two successive imports on Meitou 0.59.2. Source code included.

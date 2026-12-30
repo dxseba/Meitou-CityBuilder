@@ -54,7 +54,11 @@ internal sealed partial class CitySystem : ITickSystem, IStateHashed, IWorldRead
 
     public void Ready(World world, bool fromSave)
     {
-        if (fromSave) ImportOriginal(world);
+        if (fromSave)
+        {
+            ImportOriginal(world);
+            RecoverImportedSites(world);
+        }
 
         Publish(world);
     }
@@ -117,6 +121,38 @@ internal sealed partial class CitySystem : ITickSystem, IStateHashed, IWorldRead
             if (!place.Furnished && world.Buildings.Find(place.Site) is { } site && _catalog.Find(place.Record) is { } building
                 && !HasPieces(world, place))
                 Furnish(world, place, site, building);
+        }
+    }
+
+    // Import can retain construction and squad tags without the CityPlace table.
+    // Never lay a new (possibly different) shop layout over an occupied interior.
+    void RecoverImportedSites(World world)
+    {
+        var occupied = world.Buildings.All.Where(b => !b.Destroyed && b.Parent is not null)
+            .Select(b => b.Parent!).ToHashSet(StringComparer.Ordinal);
+        foreach (var site in world.Buildings.All)
+        {
+            if (site.Parent is not null || !site.Complete || site.Destroyed || site.Owner != world.Player.Faction ||
+                _catalog.Find(site.Record) is not { } building) continue;
+            bool known = _places.TryGetValue(site.Id, out var saved);
+            if (known && _ownState) continue;
+            var role = building.Kind switch
+            {
+                CityKind.Residence => "home", CityKind.TradeHouse => "shop", CityKind.Tavern => "inn", _ => null
+            };
+            var residents = role is null ? null : Tagged(world, site.Id, role);
+            if (!occupied.Contains(site.Id) && residents is null) continue;
+            var place = saved ?? new CityPlace { Site = site.Id, Record = site.Record };
+            if (!known)
+            {
+                _places.Add(site.Id, place);
+                Start(world, place, building);
+            }
+            if (occupied.Contains(site.Id)) place.Furnished = true;
+            if (residents is null || Living(world, residents) == 0) continue;
+            place.State = PlaceState.Open;
+            place.Restore = false;
+            place.LastPaidDay = Day(world.GameHours);
         }
     }
 
