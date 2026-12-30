@@ -51,22 +51,69 @@ internal sealed partial class CitySystem : IModSaveData
         _places.Clear();
         for (int count = r.ReadInt32(), i = 0; i < count; i++)
         {
-            var p = new CityPlace { Site = r.ReadString(), Record = r.ReadString() };
-            p.State = (PlaceState)r.ReadInt32();
-            p.ArriveAt = r.ReadDouble();
-            p.Price = r.ReadInt64();
-            p.Shop = r.ReadInt32();
-            p.Template = r.ReadString();
-            p.LastPaidDay = r.ReadInt32();
-            p.Income = r.ReadInt64();
-            p.LastGuests = r.ReadInt32();
-            p.Furnished = r.ReadBoolean();
-            if (version >= 2) ReadV2(r, p);
-            if (version >= 3) p.Restore = r.ReadBoolean();
+            var p = ReadPlace(r, version);
             _places[p.Site] = p;
         }
 
         if (version >= 2) ReadTidy(r);
+    }
+
+    static CityPlace ReadPlace(BinaryReader r, int version)
+    {
+        var p = new CityPlace { Site = r.ReadString(), Record = r.ReadString() };
+        p.State = (PlaceState)r.ReadInt32();
+        p.ArriveAt = r.ReadDouble();
+        p.Price = r.ReadInt64();
+        p.Shop = r.ReadInt32();
+        p.Template = r.ReadString();
+        p.LastPaidDay = r.ReadInt32();
+        p.Income = r.ReadInt64();
+        p.LastGuests = r.ReadInt32();
+        p.Furnished = r.ReadBoolean();
+        if (version >= 2) ReadV2(r, p);
+        if (version >= 3) p.Restore = r.ReadBoolean();
+        return p;
+    }
+
+    // Meitou imports can omit mod state. Read only the original City records, never the old world's tidy jobs.
+    Dictionary<string, CityPlace> ImportedSales(Meitou.Simulation.World world)
+    {
+        if (_ownState || world.Start.Kind != Meitou.Simulation.WorldStartKind.Import ||
+            world.Start.SaveFolder is not { } folder) return [];
+        try
+        {
+            string path = Path.Combine(folder, "meitou-mods", _modId + ".dat");
+            if (!File.Exists(path)) return [];
+            using var file = File.OpenRead(path);
+            using var header = new BinaryReader(file);
+            if (header.ReadUInt32() != 0x444D544D || header.ReadInt32() != 1) return [];
+            int entries = header.ReadInt32();
+            for (int i = 0; i < entries; i++)
+            {
+                string key = header.ReadString();
+                int length = header.ReadInt32();
+                if (length < 0 || length > file.Length - file.Position) return [];
+                if (key != "city") { file.Position += length; continue; }
+
+                if (length > 32 * 1024 * 1024) return [];
+                using var r = new BinaryReader(new MemoryStream(header.ReadBytes(length)));
+                int version = r.ReadInt32();
+                if (version is < 1 or > Version) return [];
+                r.ReadUInt64();
+                var sales = new Dictionary<string, CityPlace>(StringComparer.Ordinal);
+                for (int n = r.ReadInt32(); n > 0; n--)
+                {
+                    var p = ReadPlace(r, version);
+                    if (p.State == PlaceState.Open) sales[p.Site] = p;
+                }
+                return sales;
+            }
+        }
+        catch (Exception e) when (e is IOException or UnauthorizedAccessException or FormatException or ArgumentException)
+        {
+            Log?.Invoke($"City: could not read imported sales: {e.Message}");
+        }
+        return [];
     }
 
     static void ReadV2(BinaryReader r, CityPlace p)

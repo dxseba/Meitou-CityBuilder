@@ -1,3 +1,12 @@
+City Builder 1.0.3 - MeitouClient 0.59.2
+- Keep sold homes and shops open on import when their original sale record survives, even if the resident tag is missing.
+- Reconnect untagged City squads by assigned home. Furniture alone does not count as a sale.
+- No changes to past payments.
+
+CityBuilder 1.0.2 - Reuse furnished CITY interiors and existing resident groups on save import. This prevents repeated furnishing and resident arrivals. Existing duplicates are left intact. Shop type changes reuse the existing trader and guards instead of spawning a replacement squad. Import fix tested with two successive imports on Meitou 0.59.2. Source code included.
+
+RU beta 4 - Russian interface and messages (beta). Select Russian in the Meitou launcher and restart. English fallback for untranslated text. Includes source code. AI-assisted translation.
+
 CityBuilder 1.0.1 - MeitouClient 0.59.2
 - Restore resident AI plans for existing homes and apply the full package list to reduce idle sitting.
 

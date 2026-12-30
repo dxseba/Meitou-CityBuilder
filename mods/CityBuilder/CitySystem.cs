@@ -128,6 +128,7 @@ internal sealed partial class CitySystem : ITickSystem, IStateHashed, IWorldRead
     // Never lay a new (possibly different) shop layout over an occupied interior.
     void RecoverImportedSites(World world)
     {
+        var sales = ImportedSales(world);
         var occupied = world.Buildings.All.Where(b => !b.Destroyed && b.Parent is not null)
             .Select(b => b.Parent!).ToHashSet(StringComparer.Ordinal);
         foreach (var site in world.Buildings.All)
@@ -135,12 +136,28 @@ internal sealed partial class CitySystem : ITickSystem, IStateHashed, IWorldRead
             if (site.Parent is not null || !site.Complete || site.Destroyed || site.Owner != world.Player.Faction ||
                 _catalog.Find(site.Record) is not { } building) continue;
             bool known = _places.TryGetValue(site.Id, out var saved);
-            if (known && _ownState) continue;
+            if (known && _ownState && saved!.State == PlaceState.Open) continue;
             var role = building.Kind switch
             {
                 CityKind.Residence => "home", CityKind.TradeHouse => "shop", CityKind.Tavern => "inn", _ => null
             };
             var residents = role is null ? null : Tagged(world, site.Id, role);
+            if (residents is null && role is "home" or "shop")
+            {
+                residents = world.Squads.All.FirstOrDefault(q => q.Faction == site.Owner && q.AssignedHome == site.Id &&
+                    q.AutonomyOwner == _modId && !q.ModTags.ContainsKey(_modId) && Living(world, q) > 0);
+                if (residents != null) residents.ModTags[_modId] = site.Id + "|" + role;
+            }
+            if (role is "home" or "shop" && sales.TryGetValue(site.Id, out var sale) && sale.Record == site.Record)
+            {
+                // Match by both instance and building record. Furniture alone is also present before a sale.
+                sale.Restore = false;
+                sale.LastPaidDay = Day(world.GameHours);
+                sale.Furnished = occupied.Contains(site.Id);
+                sale.Pieces.RemoveAll(id => world.Buildings.Find(id) is not { Destroyed: false } piece || piece.Parent != site.Id);
+                _places[site.Id] = sale;
+                continue;
+            }
             if (!occupied.Contains(site.Id) && residents is null) continue;
             var place = saved ?? new CityPlace { Site = site.Id, Record = site.Record };
             if (!known)

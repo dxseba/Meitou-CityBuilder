@@ -1,0 +1,4 @@
+City Builder 1.0.3 - MeitouClient 0.59.2
+- Keep sold homes and shops open on import when their original sale record survives, even if the resident tag is missing.
+- Reconnect untagged City squads by assigned home. Furniture alone does not count as a sale.
+- No changes to past payments.
