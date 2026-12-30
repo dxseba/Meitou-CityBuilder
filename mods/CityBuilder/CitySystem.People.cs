@@ -95,22 +95,29 @@ internal sealed partial class CitySystem
 
     #region Shops and guards
 
-    /// <summary>
-    /// Changes a trade house's shop: before the sale only the choice; once open, the trader and guards leave and a trader of the other shop comes at
-    /// once (no new deal).
-    /// </summary>
+    /// <summary>Change the merchandise of an open shop without recruiting another crew.</summary>
     void ChooseShop(World world, string siteId, int shop)
     {
         if (!_places.TryGetValue(siteId, out var place) || !CityCatalog.ShopKinds.Contains(shop) || place.Shop == shop) return;
-        if (_catalog.Find(place.Record) is not { Kind: CityKind.TradeHouse } building || world.Buildings.Find(siteId) is not { } site) return;
+        if (_catalog.Find(place.Record) is not { Kind: CityKind.TradeHouse } building || world.Buildings.Find(siteId) is null) return;
+
+        if (place.State == PlaceState.Open)
+        {
+            var squad = SquadsOf(world, siteId, "shop").FirstOrDefault(s => !s.Dead && Living(world, s) > 0);
+            if (squad?.Shop is not { } current || squad.ShopOwner != _modId ||
+                TemplateOf(CityCatalog.Shop(building.People, shop)) is not { } plan) return;
+
+            // Wait for the previous switch to finish before closing another stock ledger.
+            if (squad.ShopTemplate != CityCatalog.Shop(building.People, place.Shop)) return;
+            if (current.Containers.Count == 0) current.Stock.Items.Clear();
+            _enqueue(new SetSquadShop(squad.Id, false, Owner: _modId) { Tick = world.Tick + 1 });
+            AssignPackages(squad, plan, world.Tick + 2);
+            _enqueue(new SetSquadShop(squad.Id, true, plan.Id, _modId) { Tick = world.Tick + 2 });
+            world.Post(_tr("City: the shop changed its kind") + " - " + _tr("Trader: ") + Names(world, squad));
+        }
 
         place.Shop = shop;
         Unfurnish(world, place);
-        if (place.State != PlaceState.Open) return;
-
-        SendAway(world, siteId, "shop");
-        if (MakeSquad(world, site, "shop", CityCatalog.Shop(building.People, shop), shop: true) is { } squad)
-            world.Post(_tr("City: the shop changed its kind") + " - " + _tr("Trader: ") + Names(world, squad));
     }
 
     /// <summary>
