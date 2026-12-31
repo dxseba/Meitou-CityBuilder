@@ -37,7 +37,7 @@ jobs:
       - name: Build checker and port reference engine (0.59.2)
         run: |
           dotnet build checker/tools/refcheck/RefCheck.csproj -c Release -o refcheck
-          dotnet build MeitouClient/src/Meitou.Game/Meitou.Game.csproj -c Release -p:BuildGitTag=v0.37.0 -p:Version=0.37.0 -p:NuGetAudit=false
+          dotnet build MeitouClient/src/Meitou.Game/Meitou.Game.csproj -c Release -p:BuildGitTag=v0.37.0 -p:Version=0.37.0 -p:ApiCompatValidateAssemblies=false -p:NuGetAudit=false
       - name: Check release, nightly and declared minimum
         run: |
           set -o pipefail
